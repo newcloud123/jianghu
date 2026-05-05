@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说人物模拟系统</title>
+    <script src="/static/vendor/vis-network.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <h1>小说人物模拟系统</h1>
+            <div class="header-actions">
+                <label id="upload-btn" class="btn upload">上传小说
+                    <input type="file" id="novel-file" accept=".txt" hidden>
+                </label>
+                <button id="start-sim-btn" class="btn primary" disabled>开始模拟</button>
+            </div>
+        </header>
+
+        <!-- Upload progress -->
+        <div id="upload-progress" class="hidden">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <span id="progress-text">正在提取人物信息...</span>
+        </div>
+
+        <!-- Main content -->
+        <div id="main-content">
+            <!-- Left: Graph -->
+            <div id="graph-panel">
+                <h2>人物关系图谱</h2>
+                <div id="graph-container"></div>
+            </div>
+
+            <!-- Right: Character list -->
+            <div id="character-panel">
+                <h2>人物列表</h2>
+                <div id="character-list"></div>
+            </div>
+        </div>
+
+        <!-- Simulation Modal -->
+        <div id="sim-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>选择角色和场景</h2>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h3>选择角色</h3>
+                        <div id="char-select-list"></div>
+                        <div class="divider">或手动输入角色</div>
+                        <input type="text" id="manual-char-name" placeholder="角色姓名">
+                        <textarea id="manual-char-personality" placeholder="角色性格"></textarea>
+                        <textarea id="manual-char-background" placeholder="角色背景"></textarea>
+                    </div>
+                    <div class="modal-section">
+                        <h3>选择场景</h3>
+                        <div id="scene-select-list"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="sim-cancel" class="btn">取消</button>
+                    <button id="sim-start" class="btn primary">开始对话</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div id="chat-panel" class="hidden">
+            <div id="chat-header">
+                <h2 id="chat-title">对话中</h2>
+                <button id="chat-close" class="btn">关闭</button>
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="输入消息...">
+                <button id="chat-send" class="btn primary">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/graph.js"></script>
+    <script src="/static/js/character.js"></script>
+    <script src="/static/js/chat.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
